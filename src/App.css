@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease-in-out;
+}
+
+/* Default background */
+body.default {
+  background-image: url("https://images.unsplash.com/photo-1502082553048-f009c37129b9");
+}
+
+/* Clear sky */
+body.clear {
+  background-image: url("https://images.unsplash.com/photo-1501973801540-537f08ccae7b");
+}
+
+/* Clouds */
+body.clouds {
+  background-image: url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63");
+}
+
+/* Rain */
+body.rain {
+  background-image: url("https://images.unsplash.com/photo-1501696461415-6bd6660c6742");
+}
+
+/* Snow */
+body.snow {
+  background-image: url("https://images.unsplash.com/photo-1608889175111-7b8b9c3c6c8a");
+}
+
+/* Glass card */
+.container {
+  width: 420px;
+  padding: 50px 40px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  color: white;
+}
+
+/* Title */
+h1 {
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 38px;
+}
+
+/* Input + button alignment */
+input {
+  width: 60%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Buttons */
+button {
+  padding: 12px 16px;
+  margin-left: 8px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: translateY(-2px);
+}
+
+/* Location button */
+.location-btn {
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: white;
+  color: black;
+}
+
+.location-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Weather result */
+h2 {
+  margin-top: 35px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+p {
+  margin: 8px 0;
+  font-size: 18px;
+  opacity: 0.9;
+}
