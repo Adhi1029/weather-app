@@ -37,14 +37,14 @@ body.snow {
   background-image: url("https://images.unsplash.com/photo-1608889175111-7b8b9c3c6c8a");
 }
 
-/* Glass card */
+/* Glass Card */
 .container {
   width: 420px;
   padding: 50px 40px;
   border-radius: 20px;
   background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
   text-align: center;
   color: white;
@@ -57,7 +57,14 @@ h1 {
   font-size: 38px;
 }
 
-/* Input + button alignment */
+/* Input group */
+.input-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Input */
 input {
   width: 60%;
   padding: 12px;
@@ -93,10 +100,9 @@ button:hover {
 
 /* Location button */
 .location-btn {
-  border-radius: 12px;
-  padding: 12px 14px;
   background: white;
   color: black;
+  font-size: 18px;
 }
 
 .location-btn:hover {
@@ -104,8 +110,11 @@ button:hover {
 }
 
 /* Weather result */
-h2 {
+.weather-info {
   margin-top: 35px;
+}
+
+h2 {
   font-size: 28px;
   font-weight: 500;
 }
