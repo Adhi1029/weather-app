@@ -19,7 +19,7 @@ A sleek, responsive web application that delivers accurate and real-time meteoro
 * **Frontend Framework:** [React.js](https://react.dev/)
 * **Build Tool:** [Vite](https://vitejs.dev/)
 * **Hosting & Deployment:** [Vercel](https://vercel.com/)
-* *(Add the specific Weather API you integrated here, e.g., OpenWeatherMap, WeatherAPI, or AccuWeather)*
+* **Weather API:** [OpenWeatherMap API](https://openweathermap.org/)
 
 ## 💻 Getting Started
 
@@ -32,4 +32,27 @@ Make sure you have [Node.js](https://nodejs.org/) and `npm` installed.
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/Adhi1029/weather-app.git](https://github.com/Adhi1029/weather-app.git)
+   git clone https://github.com/Adhi1029/weather-app.git
+   cd weather-app
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+### Environment Configuration
+
+Create a `.env` file in the root directory and add your OpenWeather API key:
+
+```env
+VITE_OPENWEATHER_API_KEY=your_openweather_api_key_here
+```
+
+### Running Locally
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
