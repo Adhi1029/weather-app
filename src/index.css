@@ -1,57 +1,96 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
 
-:root {
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  color: #fff;
-}
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
 
-html, body, #root { height: 100%; width: 100%; }
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
 
-body {
-  min-height: 100vh;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  transition: background-image 0.8s ease;
-}
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
 
-body, body.default {
-  background-color: #0d1b2a;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,.18) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(139,92,246,.16) 0%, transparent 70%),
-    url('https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=1920&q=75');
-  background-blend-mode: screen, screen, normal;
-}
-body.clear {
-  background-color: #0369a1;
-  background-image:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(251,191,36,.30) 0%, transparent 60%),
-    url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b?w=1920&q=75');
-  background-blend-mode: screen, normal;
-}
-body.clouds {
-  background-color: #334155;
-  background-image: url('https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=1920&q=75');
-  background-blend-mode: multiply;
-}
-body.rain {
-  background-color: #0c1a2e;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(96,165,250,.12) 0%, transparent 70%),
-    url('https://images.unsplash.com/photo-1501696461415-6bd6660c6742?w=1920&q=75');
-  background-blend-mode: screen, normal;
-}
-body.snow {
-  background-color: #93c5fd;
-  background-image: url('https://images.unsplash.com/photo-1451772741724-d20990422508?w=1920&q=75');
-  background-blend-mode: luminosity;
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
 
-::-webkit-scrollbar          { height: 4px; width: 4px; }
-::-webkit-scrollbar-track    { background: rgba(255,255,255,.05); border-radius: 99px; }
-::-webkit-scrollbar-thumb    { background: rgba(255,255,255,.22); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.40); }
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* Use SF Pro if on Mac, Segoe on Windows, etc. */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #000;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px) saturate(110%);
+    -webkit-backdrop-filter: blur(16px) saturate(110%);
+    box-shadow: 0 -40px 80px -40px rgba(0, 0, 0, 0.3) inset;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .glass-panel-heavy {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px) saturate(120%);
+    -webkit-backdrop-filter: blur(24px) saturate(120%);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
